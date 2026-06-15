@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>Frame & Flight Media Co.</title>
+ <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+ <style>
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+ :root {
+ --burnt: #c0532a;
+ --dark: #1a1f26;
+ --darker: #111418;
+ --teal: #1e3a3a;
+ --white: #ffffff;
+ --offwhite:#e8e8e8;
+ --gray: #aaaaaa;
+ }
+
+ html { scroll-behavior: smooth; }
+
+ body {
+ font-family: 'Barlow', sans-serif;
+ background: var(--darker);
+ color: var(--white);
+ overflow-x: hidden;
+ }
+
+ /* ── NAV ── */
+ nav {
+ position: absolute;
+ top: 0; left: 0; right: 0;
+ z-index: 100;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 22px 48px;
+ }
+
+ .nav-logo {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ }
+
+ .nav-logo-top {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ }
+
+ /* SVG wing icon */
+ .logo-icon {
+ width: 44px;
+ height: 28px;
+ }
+
+ .nav-logo-name {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 20px;
+ font-weight: 700;
+ letter-spacing: 0.08em;
+ color: var(--white);
+ text-transform: uppercase;
+ }
+
+ .nav-logo-sub {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 10px;
+ letter-spacing: 0.22em;
+ color: var(--gray);
+ text-transform: uppercase;
+ margin-top: 1px;
+ padding-left: 54px;
+ }
+
+ .nav-links {
+ display: flex;
+ align-items: center;
+ gap: 36px;
+ list-style: none;
+ }
+
+ .nav-links a {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ color: var(--offwhite);
+ text-decoration: none;
+ transition: color 0.2s;
+ }
+
+ .nav-links a:hover, .nav-links a.active { color: var(--burnt); }
+
+ .nav-cta {
+ background: var(--burnt);
+ color: var(--white) !important;
+ padding: 10px 22px;
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ text-decoration: none;
+ transition: background 0.2s;
+ }
+ .nav-cta:hover { background: #a84520 !important; }
+
+ /* ── HERO ── */
+ .hero {
+ position: relative;
+ width: 100%;
+ height: 100vh;
+ min-height: 600px;
+ display: flex;
+ align-items: center;
+ overflow: hidden;
+ background: var(--dark);
+ }
+
+ .hero-bg {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(to right, rgba(20,25,32,0.92) 40%, rgba(20,25,32,0.3) 100%),
+ url('images/hero-jet.jpg') center center / cover no-repeat;
+ }
+
+ .hero-content {
+ position: relative;
+ z-index: 2;
+ padding: 0 48px;
+ max-width: 600px;
+ }
+
+ .hero-title {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: clamp(72px, 10vw, 120px);
+ font-weight: 800;
+ line-height: 0.9;
+ text-transform: uppercase;
+ color: var(--white);
+ letter-spacing: -0.01em;
+ }
+
+ .hero-subtitle {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: clamp(24px, 3.5vw, 40px);
+ font-weight: 600;
+ color: var(--burnt);
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ margin-top: 4px;
+ }
+
+ .hero-divider {
+ width: 50px;
+ height: 2px;
+ background: var(--burnt);
+ margin: 20px 0;
+ }
+
+ .hero-tagline {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 15px;
+ letter-spacing: 0.18em;
+ color: var(--offwhite);
+ text-transform: uppercase;
+ line-height: 1.9;
+ }
+
+ .hero-btn {
+ display: inline-block;
+ margin-top: 30px;
+ padding: 13px 28px;
+ border: 1.5px solid var(--white);
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.16em;
+ text-transform: uppercase;
+ color: var(--white);
+ text-decoration: none;
+ transition: background 0.2s, color 0.2s;
+ }
+ .hero-btn:hover { background: var(--white); color: var(--dark); }
+
+ .hero-coords {
+ position: absolute;
+ bottom: 36px;
+ right: 48px;
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.1em;
+ color: var(--gray);
+ text-align: right;
+ line-height: 1.6;
+ }
+
+ /* ── CATEGORY GRID ── */
+ .categories {
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ }
+
+ .cat-item {
+ position: relative;
+ height: 240px;
+ overflow: hidden;
+ cursor: pointer;
+ }
+
+ .cat-item img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ transition: transform 0.5s ease;
+ filter: brightness(0.65);
+ }
+
+ .cat-item:hover img {
+ transform: scale(1.06);
+ filter: brightness(0.5);
+ }
+
+ .cat-label {
+ position: absolute;
+ bottom: 18px;
+ left: 0; right: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ font-weight: 700;
+ letter-spacing: 0.16em;
+ text-transform: uppercase;
+ color: var(--white);
+ }
+
+ .cat-icon {
+ width: 18px;
+ height: 18px;
+ opacity: 0.9;
+ }
+
+ .cat-divider {
+ position: absolute;
+ top: 0; bottom: 0;
+ right: 0;
+ width: 1px;
+ background: rgba(255,255,255,0.12);
+ }
+
+ /* ── ELEVATED SECTION ── */
+ .elevated {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ min-height: 500px;
+ background: var(--darker);
+ }
+
+ .elevated-text {
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ padding: 80px 64px;
+ }
+
+ .elevated-eyebrow {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 12px;
+ letter-spacing: 0.22em;
+ text-transform: uppercase;
+ color: var(--burnt);
+ margin-bottom: 14px;
+ }
+
+ .elevated-title {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: clamp(52px, 6vw, 82px);
+ font-weight: 800;
+ text-transform: uppercase;
+ line-height: 0.92;
+ color: var(--white);
+ }
+
+ .elevated-divider {
+ width: 50px;
+ height: 2px;
+ background: var(--burnt);
+ margin: 24px 0;
+ }
+
+ .elevated-body {
+ font-size: 15px;
+ line-height: 1.75;
+ color: var(--gray);
+ max-width: 360px;
+ }
+
+ .elevated-btn {
+ display: inline-block;
+ margin-top: 34px;
+ padding: 13px 28px;
+ background: var(--burnt);
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.16em;
+ text-transform: uppercase;
+ color: var(--white);
+ text-decoration: none;
+ align-self: flex-start;
+ transition: background 0.2s;
+ }
+ .elevated-btn:hover { background: #a84520; }
+
+ .elevated-image {
+ position: relative;
+ overflow: hidden;
+ }
+
+ .elevated-image img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ }
+
+ /* ── WHAT WE DO ── */
+ .services {
+ background: var(--teal);
+ padding: 80px 48px;
+ text-align: center;
+ }
+
+ .services-eyebrow {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 12px;
+ letter-spacing: 0.22em;
+ text-transform: uppercase;
+ color: var(--burnt);
+ margin-bottom: 52px;
+ }
+
+ .services-grid {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 0;
+ max-width: 1000px;
+ margin: 0 auto;
+ }
+
+ .service-item {
+ padding: 0 32px;
+ border-right: 1px solid rgba(255,255,255,0.15);
+ }
+ .service-item:last-child { border-right: none; }
+
+ .service-icon {
+ width: 44px;
+ height: 44px;
+ margin: 0 auto 20px;
+ opacity: 0.85;
+ }
+
+ .service-name {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ letter-spacing: 0.16em;
+ text-transform: uppercase;
+ color: var(--white);
+ margin-bottom: 14px;
+ }
+
+ .service-desc {
+ font-size: 13px;
+ line-height: 1.7;
+ color: var(--gray);
+ }
+
+ /* ── ABOUT / CONTACT ── */
+ .about {
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ min-height: 340px;
+ }
+
+ .about-photo {
+ position: relative;
+ overflow: hidden;
+ background: #0d1014;
+ }
+
+ .about-photo img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ filter: brightness(0.8);
+ }
+
+ .about-text {
+ background: var(--burnt);
+ padding: 52px 44px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ }
+
+ .about-label {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.7);
+ margin-bottom: 16px;
+ }
+
+ .about-body {
+ font-size: 14px;
+ line-height: 1.8;
+ color: rgba(255,255,255,0.9);
+ margin-bottom: 28px;
+ }
+
+ .about-sig {
+ font-family: 'Dancing Script', cursive;
+ font-size: 28px;
+ color: var(--white);
+ opacity: 0.9;
+ }
+
+ /* fallback if Dancing Script not loaded */
+ @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap');
+
+ .contact-info {
+ background: var(--dark);
+ padding: 52px 44px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ }
+
+ .contact-label {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 13px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--white);
+ margin-bottom: 28px;
+ }
+
+ .contact-item {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ margin-bottom: 14px;
+ font-size: 14px;
+ color: var(--offwhite);
+ }
+
+ .contact-item svg {
+ width: 16px;
+ height: 16px;
+ flex-shrink: 0;
+ opacity: 0.7;
+ }
+
+ .contact-socials {
+ display: flex;
+ gap: 18px;
+ margin-top: 24px;
+ }
+
+ .contact-socials a {
+ color: var(--gray);
+ text-decoration: none;
+ transition: color 0.2s;
+ }
+ .contact-socials a:hover { color: var(--burnt); }
+
+ .contact-socials svg {
+ width: 20px;
+ height: 20px;
+ }
+
+ /* ── FOOTER ── */
+ footer {
+ background: var(--darker);
+ border-top: 1px solid rgba(255,255,255,0.08);
+ padding: 24px 48px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ }
+
+ .footer-logo {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .footer-tagline {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 12px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--burnt);
+ }
+
+ .footer-links {
+ display: flex;
+ gap: 28px;
+ }
+
+ .footer-links a {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 11px;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ color: var(--gray);
+ text-decoration: none;
+ }
+ .footer-links a:hover { color: var(--white); }
+
+ .footer-copy {
+ font-family: 'Barlow Condensed', sans-serif;
+ font-size: 11px;
+ letter-spacing: 0.1em;
+ color: var(--gray);
+ text-transform: uppercase;
+ }
+
+ /* ── RESPONSIVE ── */
+ @media (max-width: 900px) {
+ nav { padding: 18px 24px; }
+ .nav-links { display: none; }
+ .hero-content { padding: 0 24px; }
+ .hero-coords { right: 24px; }
+ .categories { grid-template-columns: repeat(3, 1fr); }
+ .cat-item:nth-child(4), .cat-item:nth-child(5) { display: none; }
+ .elevated { grid-template-columns: 1fr; }
+ .elevated-image { height: 280px; }
+ .services-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+ .service-item { border-right: none; }
+ .about { grid-template-columns: 1fr; }
+ .about-photo { height: 280px; }
+ footer { flex-direction: column; gap: 16px; text-align: center; }
+ }
+
+ @media (max-width: 560px) {
+ .categories { grid-template-columns: repeat(2, 1fr); }
+ .cat-item:nth-child(5) { display: none; }
+ .services-grid { grid-template-columns: 1fr; }
+ .hero-title { font-size: 64px; }
+ }
+ </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+ <div class="nav-logo">
+ <div class="nav-logo-top">
+ <!-- Wing / F logo -->
+ <svg class="logo-icon" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <path d="M22 4 L2 24 L10 20 L22 14 L34 20 L42 24 Z" fill="#c0532a"/>
+ <path d="M22 4 L22 14" stroke="#c0532a" stroke-width="2"/>
+ <path d="M14 8 L10 20" stroke="#c0532a" stroke-width="1.5" opacity="0.6"/>
+ <path d="M30 8 L34 20" stroke="#c0532a" stroke-width="1.5" opacity="0.6"/>
+ </svg>
+ <span class="nav-logo-name">Frame &amp; Flight</span>
+ </div>
+ <div class="nav-logo-sub">Media Co.</div>
+ </div>
+
+ <ul class="nav-links">
+ <li><a href="#" class="active">Home</a></li>
+ <li><a href="#about">About</a></li>
+ <li><a href="#galleries">Galleries</a></li>
+ <li><a href="#services">Services</a></li>
+ <li><a href="#contact">Contact</a></li>
+ <li><a href="#contact" class="nav-cta">Let's Create</a></li>
+ </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+ <div class="hero-bg"></div>
+ <div class="hero-content">
+ <h1 class="hero-title">Stories</h1>
+ <p class="hero-subtitle">That Stay With You.</p>
+ <div class="hero-divider"></div>
+ <p class="hero-tagline">Photo. Video. Drone.<br>Air. Land. Life.</p>
+ <a href="#galleries" class="hero-btn">View Galleries</a>
+ </div>
+ <div class="hero-coords">
+ 26.6406° N<br>81.8723° W
+ </div>
+</section>
+
+<!-- ── CATEGORY GRID ── -->
+<section class="categories" id="galleries">
+
+ <div class="cat-item">
+ <img src="images/cat-aviation.jpg" alt="Aviation" loading="lazy"/>
+ <div class="cat-divider"></div>
+ <div class="cat-label">
+ <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M21 16l-9-4-2-7-2 7-9 4 9 4 2 7 2-7 9-4z"/>
+ </svg>
+ Aviation
+ </div>
+ </div>
+
+ <div class="cat-item">
+ <img src="images/cat-automotive.jpg" alt="Automotive" loading="lazy"/>
+ <div class="cat-divider"></div>
+ <div class="cat-label">
+ <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+ <path d="M5 17H3v-4l2-5h14l2 5v4h-2M5 17h12"/>
+ </svg>
+ Automotive
+ </div>
+ </div>
+
+ <div class="cat-item">
+ <img src="images/cat-lifestyle.jpg" alt="Lifestyle" loading="lazy"/>
+ <div class="cat-divider"></div>
+ <div class="cat-label">
+ <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M12 22s-8-5-8-12a8 8 0 0116 0c0 7-8 12-8 12z"/>
+ </svg>
+ Lifestyle
+ </div>
+ </div>
+
+ <div class="cat-item">
+ <img src="images/cat-wildlife.jpg" alt="Wildlife" loading="lazy"/>
+ <div class="cat-divider"></div>
+ <div class="cat-label">
+ <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8z"/>
+ <circle cx="12" cy="10" r="3"/>
+ </svg>
+ Wildlife
+ </div>
+ </div>
+
+ <div class="cat-item">
+ <img src="images/cat-weddings.jpg" alt="Weddings" loading="lazy"/>
+ <div class="cat-label">
+ <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+ </svg>
+ Weddings
+ </div>
+ </div>
+
+</section>
+
+<!-- ── ELEVATED ── -->
+<section class="elevated">
+ <div class="elevated-text">
+ <p class="elevated-eyebrow">Visual Storytelling</p>
+ <h2 class="elevated-title">Elevated.</h2>
+ <div class="elevated-divider"></div>
+ <p class="elevated-body">We create powerful visual content that captures the moment and the meaning behind it. From the roar of an engine to the quiet in-between, every story deserves to be seen.</p>
+ <a href="#services" class="elevated-btn">Learn More</a>
+ </div>
+ <div class="elevated-image">
+ <img src="images/elevated-car.jpg" alt="Lamborghini detail" loading="lazy"/>
+ </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+ <p class="services-eyebrow">What We Do</p>
+ <div class="services-grid">
+
+ <div class="service-item">
+ <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1.5">
+ <rect x="6" y="14" width="36" height="26" rx="3"/>
+ <circle cx="24" cy="27" r="8"/>
+ <circle cx="24" cy="27" r="4"/>
+ <rect x="17" y="8" width="14" height="6" rx="2"/>
+ </svg>
+ <p class="service-name">Photography</p>
+ <p class="service-desc">Professional photography for air shows, automotive, events, and more.</p>
+ </div>
+
+ <div class="service-item">
+ <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1.5">
+ <rect x="4" y="12" width="28" height="24" rx="3"/>
+ <path d="M32 18l12-6v24l-12-6V18z"/>
+ </svg>
+ <p class="service-name">Videography</p>
+ <p class="service-desc">Cinematic video production that brings your story to life.</p>
+ </div>
+
+ <div class="service-item">
+ <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1.5">
+ <path d="M24 34v-8M12 22v-6M36 22v-6M8 22h32M12 16l-4-4M36 16l4-4M20 22c0-2.2 1.8-4 4-4s4 1.8 4 4"/>
+ <circle cx="24" cy="34" r="3"/>
+ </svg>
+ <p class="service-name">Drone Services</p>
+ <p class="service-desc">Aerial perspectives that add depth, drama, and new angles.</p>
+ </div>
+
+ <div class="service-item">
+ <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1.5">
+ <rect x="6" y="6" width="36" height="36" rx="3"/>
+ <path d="M14 18h20M14 24h14M14 30h10"/>
+ <path d="M32 28l8 8M36 36l-4-4"/>
+ </svg>
+ <p class="service-name">Content Creation</p>
+ <p class="service-desc">Branded content built for businesses, events, and social media.</p>
+ </div>
+
+ </div>
+</section>
+
+<!-- ── ABOUT / CONTACT ── -->
+<section class="about" id="about">
+
+ <div class="about-photo">
+ <img src="images/about-photographer.jpg" alt="Jeffrey Moritz photographing at sunset" loading="lazy"/>
+ </div>
+
+ <div class="about-text">
+ <p class="about-label">About Frame &amp; Flight</p>
+ <p class="about-body">Based in Southwest Florida, we're passionate about capturing the speed, the beauty, and the moments that matter most.</p>
+ <span class="about-sig">Jeffrey Moritz</span>
+ </div>
+
+ <div class="contact-info" id="contact">
+ <p class="contact-label">Let's Connect</p>
+
+ <div class="contact-item">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.15 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
+ </svg>
+ 239.555.0182
+ </div>
+
+ <div class="contact-item">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+ <polyline points="22,6 12,13 2,6"/>
+ </svg>
+ hello@frameandflightmedia.co
+ </div>
+
+ <div class="contact-item">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+ <circle cx="12" cy="10" r="3"/>
+ </svg>
+ Southwest Florida
+ </div>
+
+ <div class="contact-socials">
+ <!-- Instagram -->
+ <a href="#" aria-label="Instagram">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <rect x="2" y="2" width="20" height="20" rx="5"/>
+ <circle cx="12" cy="12" r="5"/>
+ <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+ </svg>
+ </a>
+ <!-- Facebook -->
+ <a href="#" aria-label="Facebook">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+ </svg>
+ </a>
+ <!-- YouTube -->
+ <a href="#" aria-label="YouTube">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+ <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.58C5.12 20 12 20 12 20s6.88 0 8.59-.42a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/>
+ <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white" stroke="none"/>
+ </svg>
+ </a>
+ </div>
+ </div>
+
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+ <div class="footer-logo">
+ <svg width="28" height="18" viewBox="0 0 44 28" fill="none">
+ <path d="M22 4 L2 24 L10 20 L22 14 L34 20 L42 24 Z" fill="#c0532a"/>
+ </svg>
+ </div>
+ <p class="footer-tagline">Every Story Deserves to Be Seen.</p>
+ <div class="footer-links">
+ <a href="#">Privacy Policy</a>
+ <a href="#">Terms of Service</a>
+ </div>
+ <p class="footer-copy">&copy; 2024 Frame &amp; Flight Media Co.</p>
+</footer>
+
+</body>
+</html>
